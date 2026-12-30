@@ -128,8 +128,8 @@ fn main() -> Result<(), Error> {
                 classification,
             } in note_status_history.values()
             {
-                if *tweet_id >= 0 {
-                    let tweet_id = *tweet_id as u64;
+                if *tweet_id >= Some(0) {
+                    let tweet_id = tweet_id.unwrap() as u64;
                     let entry = note_entries.entry(*note_id).or_insert(model::NoteEntry {
                         note_id: *note_id,
                         created_at: *created_at,
